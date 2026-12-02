@@ -1,0 +1,107 @@
+Abdullah Muhammad Hamid
+Roll No: BSCS-A-26041
+
+
+
+Task 1: Create your GitHub repository
+What I did: Sign in GitHub and made a new repository with a README file.
+Settings or values used: Repository name = Bscs-A-26041_ICT_project
+Problems and fixes: None
+Result: GitHub repository created
+
+
+Task 2: Create a text file for your API keys
+What I did: Created a text file api keys.txt to store all API keys and ID.
+Settings or values used: File name = api keys.txt
+Problems and fixes: None
+Result: api Keys file made
+
+
+Task 3: Create a Groq account and get an API key
+What I did: I made account on Groq generated a new key for lab and saved it in api keys.txt.
+Settings or values used: Service = Groq, API Key name =  bscs26041_ictlab13
+Problems and fixes: None
+Result: Groq API key created and saved safely
+
+
+
+Task 4: Create a Pinecone account and get an API key
+What I did: Created an account on pinecone and copied my API key into api keys.txt.
+Settings or values used: Service = Pinecone, Metric = cosine, Dimension = 1024
+Problems and fixes: None
+Result: Pinecone account made and api made to store vector index
+
+
+
+Task 5: Create a Cloudflare account and get your Account ID and API token
+What I did: Made account on cloudflare opened Workers AI then use REST API, generated a Workers AI API token and copied both the token and Account ID in api keys.txt.
+Settings or values used: Service = Cloudflare Workers AI, Model = @cf/baai/bge-large-en-v1.5 (vector size = 1024)
+Problems and fixes: None
+Result: Got Cloudflare Account ID and Workers AI API token.
+
+
+
+Task 6: Open the notebook and set up the connections
+What I did: Uploaded PDF_Chatbot.ipynb to Google Colab saved a copy in Google Drive renamed with bscs-a-26041_ict_lab13. Filled in my Cloudflare, Pinecone, and Groq api keys.
+Settings or values used: Notebook = bscs-a-26041_ict_lab13.ipynb, index name = bscs26041-chunk500, Model = @cf/baai/bge-large-en-v1.5
+Problems and fixes: Got a NameResolutionError because the API_URL was missing '/client/v4/accounts/' 
+Result: All changes made properly in Google Colab.
+
+
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Ran the install and import cells, uploaded the Grokking Deep Learning PDF in Section 1, split the text into chunks and generated embeddings in Section 2, and created the first Pinecone index in Section 3.
+Settings or values used: chunk_size = 500, chunk_overlap = 50, index = bscs26041-chunk500, dimensions = 1024
+Problems and fixes: Hit a 429 Too Many Requests error because the free daily limit reached. created a new Cloudflare account and generated a new Workers AI token and Account ID.
+Result: 1253 text chunks created with 1024 dimensions and uploaded to Pinecone successfully.
+
+
+
+Task 8: Write your own system prompt
+What I did: Wrote a custom system prompt in Section 4 defining the chatbot's role as a chatbot for the book Grokking Deep Learning, saying it to answer from the book, and say i don't have answer when answer is not their. and keep answers simple and short.
+Settings or values used: System prompt = "you are an AI chatbot and have to answer accurately about the book with the name grokking deep learning. read the question and check what the user asks and answer it from the book. do not give wrong answers if answer is not in the book say that i don't have answer of this question. make the answer simple and don't give long answers."
+Problems and fixes: none
+Result: System prompt saved in Section 4 and cell was run.
+
+
+
+Task 9: Create three indexes with different chunk settings
+What I did: Created 2 more Pinecone indexes with 200/20 and 1000/100 chunk settings with the 500/50 index from Task 7, and verified all 3 indexes on the Pinecone.
+Settings or values used:
+- Setup A: chunk_size = 200, chunk_overlap = 20, index = bscs26041-chunk200 (3288 chunks)
+- Setup B: chunk_size = 500, chunk_overlap = 50, index = bscs26041-chunk500 (1253 chunks)
+- Setup C: chunk_size = 1000, chunk_overlap = 100, index = bscs26041-chunk1000 (638 chunks)
+Problems and fixes: Encountered a 409 ALREADY_EXISTS error when re-running create_index and skipped create_index as index was already saved on Pinecone.
+Result: All three indexes bscs26041-chunk200, bscs26041-chunk500, bscs26041-chunk1000 were created on Pinecone.
+
+
+
+Task 10: Test all three indexes with the same question
+What I did: Pointed the index three Pinecone indexes one by one and then launched the Gradio chat window, asked the same question to each setup, and recorded the answers in my report ran demo.close() after each run.
+Settings or values used: top_k = 4, Question = "what is the difference between supervised and unsupervised learning"
+Problems and fixes: Got a 429 Too Many Requests error because the free daily limit reached, made a new Cloudflare account and generated a new Workers AI token and Account ID.
+Result: Recorded all 3 answers and made report.
+
+
+
+Task 11: Clean your notebook before sharing
+What I did: replaced all four real credentials Cloudflare Account ID, Cloudflare API Token, Pinecone API Key, and Groq API Key.
+Settings or values used:
+Problems and fixes: none
+Result: downloaded notebook with name bsc_a_26041_ict_lab13
+
+
+
+Task 12: Keep a log file
+What I did: I wrote what i did in every task
+Settings or values used: File name = BSCS-A-26041_ICT_log.txt
+Problems and fixes: None
+Result: log file created
+
+
+
+Task 13: Push your work to GitHub
+What I did: Uploaded notebook, report pdf and log file to github
+Settings or values used: repository made with name Bscs-A-26041_ICT_project and files uploaded
+Problems and fixes: none
+Result: files uploaded in repository
